@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Gửi đến MinhAnh 💌</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at bottom,#050505,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* 🔐 LOGIN */
+#loginBox{
+  position:absolute;
+  z-index:50;
+  background:rgba(0,0,0,.7);
+  padding:30px;
+  border-radius:16px;
+  text-align:center;
+  color:#fff;
+}
+#loginBox input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+#loginBox button{
+  margin-top:15px;
+  padding:8px 22px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:#fff;
+}
+
+/* 📖 BOOK */
+.book{
+  width:320px;
+  height:420px;
+  position:relative;
+  z-index:20;
+  display:none;
+}
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,.95);
+  border-radius:18px;
+  padding:28px;
+  display:none;
+}
+.page.active{
+  display:block;
+  animation:flip .8s ease;
+}
+@keyframes flip{
+  from{transform:rotateY(-90deg);opacity:0}
+  to{transform:rotateY(0);opacity:1}
+}
+.page h2{color:#ff4d6d;text-align:center}
+.page p{font-size:18px;color:#333}
+.page button{
+  margin-top:20px;
+  padding:10px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:#fff;
+}
+
+/* ⭐ SAO */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.2}
+  50%{opacity:1}
+}
+
+/* 🌧 MƯA */
+.rain{
+  position:absolute;
+  width:2px;
+  height:80px;
+  background:linear-gradient(transparent,rgba(255,255,255,.4));
+  animation:rainFall linear infinite;
+}
+@keyframes rainFall{
+  to{transform:translateY(110vh)}
+}
+
+/* ☄️ SAO BĂNG */
+.shooting-star{
+  position:absolute;
+  width:160px;
+  height:2px;
+  background:linear-gradient(90deg,white,transparent);
+  animation:shoot 1.3s linear forwards;
+}
+@keyframes shoot{
+  to{transform:translate(-600px,600px);opacity:0}
+}
+
+/* 🎆 PHÁO HOA */
+.firework{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  animation:explode 1.6s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+/* 🌸 HOA MỌC + LUNG LAY */
+.flower-field{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:40vh;
+  z-index:5;
+  pointer-events:none;
+}
+
+.flower{
+  position:absolute;
+  bottom:-12vh;
+  font-size:30px;
+  transform-origin:bottom center;
+  animation:
+    growUp 3.5s ease-out forwards,
+    sway 4s ease-in-out infinite;
+  animation-delay:
+    var(--growDelay),
+    calc(var(--growDelay) + 3.5s);
+}
+
+@keyframes growUp{
+  to{ bottom:0; }
+}
+
+@keyframes sway{
+  0%{ transform:rotate(0deg); }
+  25%{ transform:rotate(4deg); }
+  50%{ transform:rotate(0deg); }
+  75%{ transform:rotate(-4deg); }
+  100%{ transform:rotate(0deg); }
+}
+
+.name{color:#ff4d6d;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+  <h3>🔐 Nhập mật khẩu</h3>
+  <input type="password" id="password">
+  <br>
+  <button onclick="login()">Vào 💖</button>
+</div>
+
+<div class="book" id="book">
+  <div class="page active">
+    <h2>😗 Gửi <span class="name">MinhAnh</span> 😗</h2>
+    <p>Valentine này không có quà, chỉ có những lời chúc thoi nhé hiết tiền r</p>
+    <button onclick="nextPage()">Lật trang 📖</button>
+  </div>
+  <div class="page">
+    <h2>💌 Một chút cảm xúc</h2>
+    <p>Tao mduc xin chúc m một buổi valentine thật vuive bên giadinh ngthan ngày càng vui vẻ hài hước </p>
+    <button onclick="nextPage()">Lật tiếp 💞</button>
+  </div>
+  <div class="page">
+    <h2>Nói nhỏ nè…</h2>
+    <p>Mọi điều đẹp nhất đều cần thời gian 😉</p>
+    <button onclick="nextPage()">Trang cuối 💖</button>
+  </div>
+  <div class="page">
+    <h2>💝 Valentine này</h2>
+    <p>Tao ko có tiền nên tặng mày lời chúc <span class="name">MinhAnh</span> 🌸🎆</p>
+  </div>
+</div>
+
+<div class="flower-field" id="flowerField"></div>
+
+<script>
+/* LOGIN */
+function login(){
+  if(password.value.toLowerCase()==='minhanh'){
+    loginBox.style.display='none';
+    book.style.display='block';
+  } else alert('Sai mật khẩu 😢');
+}
+
+/* LẬT TRANG */
+let currentPage=0;
+const pages=document.querySelectorAll('.page');
+function nextPage(){
+  pages[currentPage].classList.remove('active');
+  currentPage++;
+  if(currentPage<pages.length) pages[currentPage].classList.add('active');
+}
+
+/* SAO */
+for(let i=0;i<160;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  document.body.appendChild(s);
+}
+
+/* MƯA */
+setInterval(()=>{
+  const r=document.createElement('div');
+  r.className='rain';
+  r.style.left=Math.random()*100+'vw';
+  r.style.animationDuration=(0.7+Math.random())+'s';
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),2000);
+},90);
+
+/* SAO BĂNG */
+setInterval(()=>{
+  const s=document.createElement('div');
+  s.className='shooting-star';
+  s.style.top=Math.random()*35+'vh';
